@@ -1,0 +1,38 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'About',
+  description: 'Marcus Levine helps small and medium business owners put AI to work in plain language.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText tagline="About" title="Hi, I’m Marcus" subtitle="I help owner-operators get their time back with practical AI." />
+
+  <Content
+    tagline="My approach"
+    title="Listen first, then recommend"
+    items={[
+      { title: 'Plain language', description: 'No jargon and no vendor hype.' },
+      { title: 'Tool-agnostic', description: 'I work within the stack you already have wherever it makes sense.' },
+      { title: 'Measured in hours', description: 'Every recommendation comes with an estimate of the time it will save you.' },
+    ]}
+  >
+    <Fragment slot="content">
+      <!-- TODO(Marcus): replace with your own bio: background, why small businesses, where you are based. -->
+      I studied astrophysics and philosophy, then spent years in the Ethereum and regenerative-finance world building
+      and speaking about new ways of coordinating people. Today I bring that same curiosity to a simpler question: how
+      can AI take the repetitive work off a small business owner’s plate?
+    </Fragment>
+  </Content>
+
+  <CallToAction
+    layout="banner"
+    title="Let’s talk about your business"
+    actions={[{ variant: 'primary', text: 'Book an AI Audit', href: 'https://cal.com/marcuslevine/ai-audit', target: '_blank' }]}
+  />
+</Layout>

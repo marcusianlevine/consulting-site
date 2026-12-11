@@ -1,0 +1,63 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Prices from '~/components/widgets/Pricing.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+
+const metadata = {
+  title: 'Pricing',
+  description: 'Simple pricing: a one-time AI Audit with a five-hour guarantee, then an optional month-to-month AI Concierge.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Pricing"
+    title="Simple, upfront pricing"
+    subtitle="One entry point, one optional follow-on. No contracts."
+  />
+
+  <Prices
+    prices={[
+      {
+        title: 'AI Audit',
+        subtitle: 'The place everyone starts',
+        price: 499,
+        period: 'one-time',
+        note: 'Five-hour guarantee or your money back',
+        highlight: true,
+        items: [
+          { description: 'Pre-call questionnaire' },
+          { description: '60-minute one-on-one session' },
+          { description: 'Opportunity Map with 3 to 6 prioritized initiatives' },
+          { description: 'Estimated hours saved per week for each' },
+          { description: '30-minute review call' },
+        ],
+        callToAction: { text: 'Book an AI Audit', href: 'https://cal.com/marcuslevine/ai-audit', target: '_blank' },
+      },
+      {
+        title: 'AI Concierge',
+        subtitle: 'Build your plan together',
+        price: 250,
+        period: 'per month',
+        note: 'Month to month, cancel anytime',
+        items: [
+          { description: 'Two 45-minute build sessions a month' },
+          { description: 'Unlimited async support on WhatsApp' },
+          { description: 'Works down your audit’s Opportunity Map' },
+          { description: 'Starts after your AI Audit' },
+        ],
+        callToAction: { text: 'Start with an audit', href: 'https://cal.com/marcuslevine/ai-audit', target: '_blank' },
+      },
+    ]}
+  />
+
+  <FAQs
+    title="Pricing questions"
+    items={[
+      { title: 'What does the guarantee cover?', description: 'If I do not get you back at least 5 hours per week, you get a full refund of the audit fee. We assess the savings together at the review call, so attending it is required to qualify.' },
+      { title: 'Can I book the Concierge without an audit?', description: 'No. The audit gives us the Opportunity Map the Concierge works from, so every engagement starts there.' },
+      { title: 'Are there extra costs for tools?', description: 'Recommendations show estimated costs up front. Any software subscriptions are paid directly to the provider.' },
+    ]}
+  />
+</Layout>

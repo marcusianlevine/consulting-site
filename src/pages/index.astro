@@ -1,0 +1,117 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Hero from '~/components/widgets/Hero.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Steps from '~/components/widgets/Steps.astro';
+import Testimonials from '~/components/widgets/Testimonials.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+import Note from '~/components/widgets/Note.astro';
+
+const metadata = {
+  title: 'AI Consulting for Small & Medium Businesses',
+  ignoreTitleTemplate: true,
+  description:
+    'Practical AI adoption for owner-operators. A 60-minute AI Audit finds where AI can give you back at least 5 hours a week, or you get your money back.',
+};
+const BOOK = 'https://cal.com/marcuslevine/ai-audit';
+---
+
+<Layout metadata={metadata}>
+  <Hero
+    tagline="AI consulting for small & medium businesses"
+    actions={[
+      { variant: 'primary', text: 'Book an AI Audit', href: BOOK, target: '_blank', icon: 'tabler:calendar' },
+      { text: 'How it works', href: '#how-it-works' },
+    ]}
+  >
+    <Fragment slot="title">
+      Get <span class="text-accent dark:text-white">5+ hours a week</span> back with AI that fits how you already work
+    </Fragment>
+    <Fragment slot="subtitle">
+      I sit down with you for an hour, map how your business really runs, and hand you a clear, prioritized plan for
+      using AI to cut the admin that eats your week. No jargon, no hype, no new tools you do not need.
+    </Fragment>
+  </Hero>
+
+  <Note
+    icon="tabler:shield-check"
+    title="The five-hour guarantee"
+    description="If I don't get you back at least 5 hours per week, you get your money back. You keep the plan either way."
+  />
+
+  <Features2
+    id="results"
+    tagline="What clients typically get"
+    title="Less admin. More of the work you actually want to do."
+    columns={3}
+    items={[
+      { title: 'Less time in the inbox', description: 'Smarter handling of email and enquiries so replies stop eating your day.', icon: 'tabler:mail-fast' },
+      { title: 'Tedious work automated', description: 'Bookkeeping, bookings and follow-ups that run themselves instead of running you.', icon: 'tabler:robot' },
+      { title: 'Data you can find', description: 'Documents, spreadsheets and customer details organized so answers take seconds.', icon: 'tabler:search' },
+      { title: 'Lower AI spend', description: 'Cut overlapping subscriptions and pay only for the tools that earn their keep.', icon: 'tabler:coin' },
+      { title: 'An AI-ready website', description: 'A site that works for you and can be found by both people and AI assistants.', icon: 'tabler:world' },
+      { title: 'More local leads', description: 'A stronger Google Business Profile that brings nearby customers to your door.', icon: 'tabler:map-pin' },
+    ]}
+  />
+
+  <Steps
+    id="how-it-works"
+    tagline="The AI Audit"
+    title="From “where does my time go?” to a plan, in four steps"
+    items={[
+      { title: 'Pre-call questionnaire', description: 'A short form (10 to 15 minutes) so we make the most of our hour together.', icon: 'tabler:forms' },
+      { title: '60-minute working session', description: 'A one-on-one video call where I learn how your business actually runs and quantify where the time goes.', icon: 'tabler:video' },
+      { title: 'Your Opportunity Map', description: 'A custom presentation of 3 to 6 prioritized opportunities, each with scope, a price range and estimated hours saved per week.', icon: 'tabler:map-2' },
+      { title: '30-minute review call', description: 'We walk through the plan together. Then you choose: do it yourself, or have me build it with you.', icon: 'tabler:checklist' },
+    ]}
+    callToAction={{ text: 'Book an AI Audit', href: BOOK, target: '_blank', variant: 'primary' }}
+  />
+
+  <Testimonials
+    id="testimonials"
+    tagline="Kind words"
+    title="What clients say"
+    columns={3}
+    testimonials={[
+      {
+        testimonial:
+          'I knew I should be using AI to keep up with my industry, but I just wasn’t sure how to get started. Marcus listened attentively to how my business operates, then gave me a clear, actionable plan to save time and money.',
+        name: 'Dominic',
+        job: 'United Kingdom',
+      },
+      {
+        testimonial:
+          'Marcus was genuinely helpful. It’s the first time anyone has listened to and analyzed my processes and blockers, and he gave me really useful insights from an objective point of view that is very hard to have yourself. Very happy with the advice, which is quite practical, and I can already see results. 100% recommended.',
+        name: 'Sebastian',
+        job: 'Goa, India',
+      },
+      {
+        testimonial:
+          'Words cannot describe how grateful I am to Marcus for saving me from an 18-month email admin nightmare. He helped me link everything properly, which relieved the pressure off my brain infinitely, and he has been teaching me how to use AI tools in my workday, saving me hours and hours of time each week so far.',
+        name: 'Louise M.',
+        job: 'Goa, India',
+      },
+    ]}
+  />
+
+  <FAQs
+    id="faq"
+    tagline="FAQ"
+    title="Common questions"
+    items={[
+      { title: 'Who is this for?', description: 'Owner-operators and small teams who still handle admin themselves, in service, retail, hospitality and other knowledge-based businesses where the pain lives in email, documents and spreadsheets.' },
+      { title: 'Do I need to be technical?', description: 'No. Everything is explained in plain language, and recommendations fit the tools and platforms you already use.' },
+      { title: 'What happens after the audit?', description: 'You can stop there and implement the plan yourself, or continue with the AI Concierge: two build sessions a month where we work through your plan together.' },
+      { title: 'How does the guarantee work?', description: 'If the plan does not get you back at least 5 hours per week, you get a full refund and still keep the Opportunity Map. We assess the savings together at the review call, so attending it is required to qualify.' },
+      { title: 'Do you work in person?', description: 'Audits are remote by default over video call. In-person sessions can be arranged. Get in touch to discuss.' },
+    ]}
+  />
+
+  <CallToAction
+    layout="banner"
+    title="Ready to find your first win?"
+    subtitle="Book an AI Audit and see exactly where AI can give you your time back."
+    actions={[{ variant: 'primary', text: 'Book an AI Audit', href: BOOK, target: '_blank', icon: 'tabler:calendar' }]}
+  />
+</Layout>

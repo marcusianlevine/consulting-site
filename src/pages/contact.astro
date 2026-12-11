@@ -1,0 +1,23 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+
+const metadata = {
+  title: 'Contact',
+  description: 'Book an AI Audit or get in touch by email or WhatsApp.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText tagline="Contact" title="Let’s talk" subtitle="The quickest way to start is to book an AI Audit. Questions first? Reach out directly." />
+
+  <Features2
+    columns={3}
+    items={[
+      { title: 'Book an AI Audit', description: '<a href="https://cal.com/marcuslevine/ai-audit" target="_blank" rel="noopener">cal.com/marcuslevine/ai-audit</a>', icon: 'tabler:calendar' },
+      { title: 'Email', description: '<a href="mailto:marcus@marcuslevine.com">marcus@marcuslevine.com</a>', icon: 'tabler:mail' },
+      { title: 'WhatsApp only', description: '+1 (954) 614-0282', icon: 'tabler:brand-whatsapp' },
+    ]}
+  />
+</Layout>

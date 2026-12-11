@@ -1,0 +1,64 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features2 from '~/components/widgets/Features2.astro';
+import Content from '~/components/widgets/Content.astro';
+import CallToAction from '~/components/widgets/CallToAction.astro';
+
+const metadata = {
+  title: 'Services',
+  description: 'The AI Audit and the AI Concierge: a prioritized plan, then hands-on help to build it.',
+};
+const BOOK = 'https://cal.com/marcuslevine/ai-audit';
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    tagline="Services"
+    title="Find the opportunities. Then build them."
+    subtitle="Two ways to work together: a one-time AI Audit to find where AI pays off, and an optional monthly AI Concierge to build it with you."
+  />
+
+  <Content
+    id="audit"
+    isReversed
+    tagline="Start here"
+    title="AI Audit"
+    items={[
+      { title: '60-minute one-on-one session', description: 'A recorded video call where I learn how your business really runs and quantify where the time goes.' },
+      { title: 'Opportunity Map', description: '3 to 6 prioritized opportunities: quick wins, bigger projects, fill-ins and parked ideas, each with scope, a price range and estimated hours saved per week.' },
+      { title: '30-minute review call', description: 'We walk through the map together and decide what to do first.' },
+      { title: 'Five-hour guarantee', description: 'If I do not get you back at least 5 hours per week, you get your money back. You keep the map.' },
+    ]}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">A clear plan, not a sales pitch</h3>
+      The audit is built around one question: where is your time going, and which of those hours can AI give back?
+      Recommendations are platform-agnostic and fit the tools you already have.
+    </Fragment>
+  </Content>
+
+  <Content
+    id="concierge"
+    tagline="After the audit"
+    title="AI Concierge"
+    items={[
+      { title: 'Two 45-minute build sessions a month', description: 'Screens shared, working down your Opportunity Map, highest payoff first.' },
+      { title: 'Unlimited async support', description: 'Questions answered between sessions over WhatsApp.' },
+      { title: 'Month to month', description: 'No contract. Cancel anytime.' },
+    ]}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Get it built, not just researched</h3>
+      For owner-operators and small teams who know roughly what they want to automate and want it done. If your list is
+      short and you are comfortable building it yourself, the audit alone is probably enough.
+    </Fragment>
+  </Content>
+
+  <CallToAction
+    layout="banner"
+    title="Not sure where to start?"
+    subtitle="Every engagement begins with an AI Audit."
+    actions={[{ variant: 'primary', text: 'Book an AI Audit', href: BOOK, target: '_blank', icon: 'tabler:calendar' }]}
+  />
+</Layout>
