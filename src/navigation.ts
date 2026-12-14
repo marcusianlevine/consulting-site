@@ -25,11 +25,10 @@ export const footerData = {
       links: [
         { text: 'About', href: getPermalink('/about') },
         { text: 'Contact', href: getPermalink('/contact') },
-        { text: 'marcuslevine.com', href: 'https://marcuslevine.com' },
       ],
     },
   ],
   secondaryLinks: [],
-  socialLinks: [{ ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:marcus@marcuslevine.com' }],
+  socialLinks: [{ ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://linkedin.com/in/marcuslevine' }, { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:marcus@marcuslevine.com' }],
   footNote: `© ${new Date().getFullYear()} Marcus Levine. All rights reserved.`,
 };

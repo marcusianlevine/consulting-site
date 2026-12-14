@@ -2,16 +2,22 @@
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Content from '~/components/widgets/Content.astro';
+import Timeline from '~/components/widgets/Timeline.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
   title: 'About',
-  description: 'Marcus Levine helps small and medium business owners put AI to work in plain language.',
+  description:
+    'Marcus Levine is a data scientist and software architect turned consultant, helping small and medium businesses put AI to work in plain language.',
 };
 ---
 
 <Layout metadata={metadata}>
-  <HeroText tagline="About" title="Hi, I’m Marcus" subtitle="I help owner-operators get their time back with practical AI." />
+  <HeroText
+    tagline="About"
+    title="Hi, I’m Marcus"
+    subtitle="More than a decade in data, software and infrastructure, now put to work for owner-operators who want their time back."
+  />
 
   <Content
     tagline="My approach"
@@ -19,16 +25,66 @@ const metadata = {
     items={[
       { title: 'Plain language', description: 'No jargon and no vendor hype.' },
       { title: 'Tool-agnostic', description: 'I work within the stack you already have wherever it makes sense.' },
-      { title: 'Measured in hours', description: 'Every recommendation comes with an estimate of the time it will save you.' },
+      { title: 'Measured in hours', description: 'Every recommendation comes with an estimate of the time it could save you.' },
     ]}
   >
     <Fragment slot="content">
-      <!-- TODO(Marcus): replace with your own bio: background, why small businesses, where you are based. -->
-      I studied astrophysics and philosophy, then spent years in the Ethereum and regenerative-finance world building
-      and speaking about new ways of coordinating people. Today I bring that same curiosity to a simpler question: how
-      can AI take the repetitive work off a small business owner’s plate?
+      <p class="mb-4">
+        I studied astrophysics and philosophy at Columbia University, which left me equally comfortable with hard data
+        and with the question of what it is all for.
+      </p>
+      <p class="mb-4">
+        Since then I have built dashboards and machine learning tools for enterprise clients, led an engineering team,
+        and architected data platforms that process hundreds of millions of rows a day.
+      </p>
+      <p class="mb-4">
+        Small businesses rarely need that scale. They need someone who can see which of their repetitive tasks a machine
+        can take on, and explain it clearly. That is the work I do now.
+      </p>
+      <p>
+        <a class="underline text-primary" href="https://linkedin.com/in/marcuslevine" target="_blank" rel="noopener">
+          See my full background on LinkedIn
+        </a>
+      </p>
     </Fragment>
   </Content>
+
+  <Timeline
+    tagline="Background"
+    title="Where the experience comes from"
+    items={[
+      {
+        title: 'Solutions Architect, Carbonmark (2024–2025)',
+        description: 'Designed integrations, data pipelines and cloud systems for an environmental commodities platform, and wrote the documentation clients used to connect to it.',
+        icon: 'tabler:plug-connected',
+      },
+      {
+        title: 'Co-Founder, Playgrounds (2022–present)',
+        description: 'Data visualization and machine learning solutions, plus building client relationships and speaking at conferences.',
+        icon: 'tabler:chart-dots',
+      },
+      {
+        title: 'Data contributor, KlimaDAO (2021–present)',
+        description: 'Analysis, interactive dashboards and Discord bots that help a community make decisions from real numbers.',
+        icon: 'tabler:users-group',
+      },
+      {
+        title: 'Software Engineer, then Software Architect, OpenSlate (2018–2022)',
+        description: 'Built and ran large-scale data pipelines and a machine learning platform, and planned major infrastructure upgrades.',
+        icon: 'tabler:server',
+      },
+      {
+        title: 'Data Scientist, then Director of DevOps, CKM Advisors (2015–2018)',
+        description: 'Turned client data into dashboards and tools for IT and financial services firms, then led the engineering team delivering them.',
+        icon: 'tabler:chart-histogram',
+      },
+      {
+        title: 'Columbia University (2011–2015)',
+        description: 'B.A. in Astrophysics and Philosophy (double major).',
+        icon: 'tabler:school',
+      },
+    ]}
+  />
 
   <CallToAction
     layout="banner"
