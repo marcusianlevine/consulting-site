@@ -1,6 +1,12 @@
 import { getPermalink } from './utils/permalinks';
 
+const socialLinks = [
+  { ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://linkedin.com/in/marcuslevine' },
+  { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:marcus@marcuslevine.com' },
+];
+
 export const headerData = {
+  socialLinks,
   links: [
     { text: 'Services', href: getPermalink('/services') },
     { text: 'Pricing', href: getPermalink('/pricing') },
@@ -29,6 +35,6 @@ export const footerData = {
     },
   ],
   secondaryLinks: [],
-  socialLinks: [{ ariaLabel: 'LinkedIn', icon: 'tabler:brand-linkedin', href: 'https://linkedin.com/in/marcuslevine' }, { ariaLabel: 'Email', icon: 'tabler:mail', href: 'mailto:marcus@marcuslevine.com' }],
-  footNote: `© ${new Date().getFullYear()} Marcus Levine. All rights reserved.`,
+  socialLinks,
+  footNote: `© ${new Date().getFullYear()} Chanterelle Services LLC. All rights reserved.`,
 };

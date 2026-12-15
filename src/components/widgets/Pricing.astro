@@ -25,6 +25,8 @@ const {
 // works without JavaScript (monthly is the default).
 const isDual = (price?: PriceAmount): price is { monthly: number | string; yearly: number | string } =>
   typeof price === 'object' && price !== null && 'monthly' in price;
+// Text prices such as "Custom" are shown as-is, without the currency symbol.
+const isNumeric = (value: unknown) => value !== '' && value !== null && !Number.isNaN(Number(value));
 const hasToggle = prices.some(({ price }) => isDual(price));
 const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
   typeof period === 'object' && period !== null ? period[billing] : period;
@@ -107,7 +109,7 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
                             (billing) => (
                               <div class:list={['aw-price', `aw-price-${billing}`]} data-billing={billing}>
                                 <div class="flex items-center justify-center text-center mb-1">
-                                  <span class="text-5xl">{currency}</span>
+                                  {isNumeric(isDual(price) ? price[billing] : price) && <span class="text-5xl">{currency}</span>}
                                   <span class="text-6xl font-extrabold">{isDual(price) ? price[billing] : price}</span>
                                 </div>
                                 <span class="text-base leading-6 lowercase text-gray-600 dark:text-slate-400">
