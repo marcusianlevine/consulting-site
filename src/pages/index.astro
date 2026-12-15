@@ -25,6 +25,17 @@ const BOOK = 'https://cal.com/marcuslevine/ai-audit';
       { text: 'How it works', href: '#how-it-works' },
     ]}
   >
+    <Fragment slot="portrait">
+      <img
+        src="/marcus-headshot.webp"
+        width="600"
+        height="800"
+        alt="Marcus Levine smiling"
+        class="mx-auto mb-6 h-auto w-32 sm:w-40 drop-shadow-xl"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </Fragment>
     <Fragment slot="title">
       Find <span class="text-accent dark:text-white">5+ hours a week</span> to win back with AI that fits how you already work
     </Fragment>
