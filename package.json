@@ -1,7 +1,7 @@
 {
   "name": "consulting-site",
   "version": "1.0.0-beta.66",
-  "description": "AstroWind: A free template using Astro 7 and Tailwind CSS v4. Astro starter theme.",
+  "description": "Marcus Levine AI consulting website (Astro 7 + Tailwind CSS 4, based on the AstroWind theme).",
   "type": "module",
   "private": true,
   "engines": {

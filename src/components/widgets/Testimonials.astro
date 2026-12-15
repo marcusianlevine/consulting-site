@@ -39,7 +39,7 @@ const masonryClass =
   <div class:list={layout === 'masonry' ? [masonryClass, 'gap-6'] : ['grid gap-6', gridClass]}>
     {
       testimonials &&
-        testimonials.map(({ title, testimonial, name, job, image, rating, logo }) => (
+        testimonials.map(({ title, testimonial, name, job, location, image, rating, logo }) => (
           <div
             class:list={[
               'flex h-auto intersect-once motion-safe:md:intersect:animate-fade motion-safe:md:opacity-0 intersect-quarter',
@@ -101,7 +101,8 @@ const masonryClass =
 
                 <div class="grow ml-3 rtl:ml-0 rtl:mr-3">
                   {name && <p class="text-base font-semibold">{name}</p>}
-                  {job && <p class="text-xs text-muted">{job}</p>}
+                  {job && <p class="text-sm text-muted">{job}</p>}
+                  {location && <p class="text-xs text-muted">{location}</p>}
                 </div>
               </div>
             </div>

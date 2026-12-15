@@ -34,7 +34,10 @@ export const footerData = {
       ],
     },
   ],
-  secondaryLinks: [],
+  secondaryLinks: [
+    { text: 'Privacy Policy', href: getPermalink('/privacy') },
+    { text: 'Terms', href: getPermalink('/terms') },
+  ],
   socialLinks,
   footNote: `© ${new Date().getFullYear()} Chanterelle Services LLC. All rights reserved.`,
 };

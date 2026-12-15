@@ -2,15 +2,14 @@ site:
   name: Marcus Levine
   site: 'https://ai.marcuslevine.com'
   base: '/'
-  trailingSlash: false
-
+  trailingSlash: true
 
 # Default SEO metadata
 metadata:
   title:
     default: Marcus Levine | AI Consulting
     template: '%s — Marcus Levine'
-  description: "Practical AI adoption consulting for small and medium businesses."
+  description: 'Practical AI adoption consulting for small and medium businesses.'
   robots:
     index: true
     follow: true

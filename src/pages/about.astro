@@ -6,13 +6,25 @@ import Timeline from '~/components/widgets/Timeline.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
-  title: 'About',
+  title: 'About Marcus, an AI Consultant for Small Business',
   description:
-    'Marcus Levine is a data scientist and software architect turned consultant, helping small and medium businesses put AI to work in plain language.',
+    'Marcus Levine is a data scientist and software architect turned AI consultant, helping small business owners put AI to work in plain language.',
 };
 ---
 
 <Layout metadata={metadata}>
+  <div class="pt-8 text-center md:pt-12">
+    <img
+      src="/marcus-headshot-320.webp"
+      srcset="/marcus-headshot-320.webp 320w, /marcus-headshot.webp 600w"
+      sizes="128px"
+      width="600"
+      height="800"
+      alt="Portrait of Marcus Levine, AI consultant"
+      class="mx-auto h-auto w-28 drop-shadow-xl sm:w-32"
+      loading="eager"
+    />
+  </div>
   <HeroText
     tagline="About"
     title="Hi, I’m Marcus"
@@ -25,7 +37,10 @@ const metadata = {
     items={[
       { title: 'Plain language', description: 'No jargon and no vendor hype.' },
       { title: 'Tool-agnostic', description: 'I work within the stack you already have wherever it makes sense.' },
-      { title: 'Measured in hours', description: 'Every recommendation comes with an estimate of the time it could save you.' },
+      {
+        title: 'Measured in hours',
+        description: 'Every recommendation comes with an estimate of the time it could save you.',
+      },
     ]}
   >
     <Fragment slot="content">
@@ -34,8 +49,8 @@ const metadata = {
         and with the question of what it is all for.
       </p>
       <p class="mb-4">
-        Since then I have built dashboards and machine learning tools for enterprise clients, led an engineering team,
-        and architected data platforms that process hundreds of millions of rows a day.
+        Since then I have built dashboards and machine learning tools for business clients, led an engineering team, and
+        designed data systems that handle hundreds of millions of records a day.
       </p>
       <p class="mb-4">
         Small businesses rarely need that scale. They need someone who can see which of their repetitive tasks a machine
@@ -54,32 +69,30 @@ const metadata = {
     title="Where the experience comes from"
     items={[
       {
-        title: 'Solutions Architect, Carbonmark (2024–2025)',
-        description: 'Designed integrations, data pipelines and cloud systems for an environmental commodities platform, and wrote the documentation clients used to connect to it.',
-        icon: 'tabler:plug-connected',
-      },
-      {
-        title: 'Co-Founder, Playgrounds (2022–present)',
-        description: 'Data visualization and machine learning solutions, plus building client relationships and speaking at conferences.',
+        title: 'Co-founder, Playgrounds (2022 to present)',
+        description: 'Building data visualization and machine learning tools, and bringing them to customers.',
         icon: 'tabler:chart-dots',
       },
       {
-        title: 'Data contributor, KlimaDAO (2021–present)',
-        description: 'Analysis, interactive dashboards and Discord bots that help a community make decisions from real numbers.',
-        icon: 'tabler:users-group',
+        title: 'Solutions Architect, Carbonmark (2024 to 2025)',
+        description:
+          'Designed the systems and integrations that let customers connect to an environmental markets platform.',
+        icon: 'tabler:plug-connected',
       },
       {
-        title: 'Software Engineer, then Software Architect, OpenSlate (2018–2022)',
-        description: 'Built and ran large-scale data pipelines and a machine learning platform, and planned major infrastructure upgrades.',
+        title: 'Software Architect, OpenSlate (2018 to 2022)',
+        description:
+          'Built and ran large data systems and a machine learning platform handling hundreds of millions of records a day.',
         icon: 'tabler:server',
       },
       {
-        title: 'Data Scientist, then Director of DevOps, CKM Advisors (2015–2018)',
-        description: 'Turned client data into dashboards and tools for IT and financial services firms, then led the engineering team delivering them.',
+        title: 'Data Scientist and Director of DevOps, CKM Advisors (2015 to 2018)',
+        description:
+          'Turned messy client data into dashboards and tools for IT and financial services firms, then led the team delivering them.',
         icon: 'tabler:chart-histogram',
       },
       {
-        title: 'Columbia University (2011–2015)',
+        title: 'Columbia University (2011 to 2015)',
         description: 'B.A. in Astrophysics and Philosophy (double major).',
         icon: 'tabler:school',
       },
@@ -89,6 +102,8 @@ const metadata = {
   <CallToAction
     layout="banner"
     title="Let’s talk about your business"
-    actions={[{ variant: 'primary', text: 'Book an AI Audit', href: 'https://cal.com/marcuslevine/ai-audit', target: '_blank' }]}
+    actions={[
+      { variant: 'primary', text: 'Book an AI Audit', href: 'https://cal.com/marcuslevine/ai-audit', target: '_blank' },
+    ]}
   />
 </Layout>

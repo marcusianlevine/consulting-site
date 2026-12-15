@@ -3,21 +3,48 @@ import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
 import Prices from '~/components/widgets/Pricing.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { SITE } from 'astrowind:config';
 
 const metadata = {
-  title: 'Pricing',
-  description: 'Simple pricing: a one-time AI Audit with a five-hour guarantee, then an optional month-to-month AI Concierge.',
+  title: 'Pricing: AI Audit, Concierge and Projects',
+  description:
+    'AI Audit $499 one-time with a 5-hour guarantee, AI Concierge $250 a month, and value-priced project work. Simple pricing for small business owners.',
+};
+
+const site = SITE.site;
+const offer = (name: string, description: string, price: number, extra = {}) => ({
+  '@type': 'Service',
+  name,
+  description,
+  provider: { '@id': `${site}/#business` },
+  offers: { '@type': 'Offer', price: String(price), priceCurrency: 'USD', url: `${site}/pricing/`, ...extra },
+});
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    offer(
+      'AI Audit',
+      'A 60-minute session and written Opportunity Map showing where AI can save your business time.',
+      499
+    ),
+    offer('AI Concierge', 'Two 45-minute build sessions a month plus async support, month to month.', 250, {
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: 250, priceCurrency: 'USD', unitText: 'MONTH' },
+    }),
+  ],
 };
 ---
 
 <Layout metadata={metadata}>
+  <StructuredData slot="head" schema={structuredData} />
   <HeroText
     tagline="Pricing"
     title="Simple, upfront pricing"
-    subtitle="One entry point, one optional follow-on. No contracts."
+    subtitle="Start with an audit, then choose how to work together. All prices are in US dollars."
   />
 
   <Prices
+    title="Three ways to work together"
     prices={[
       {
         title: 'AI Audit',
@@ -29,8 +56,8 @@ const metadata = {
         items: [
           { description: 'Pre-call questionnaire' },
           { description: '60-minute one-on-one session' },
-          { description: 'Opportunity Map with 3 to 6 prioritized initiatives' },
-          { description: 'Estimated hours saved per week for each' },
+          { description: 'Opportunity Map with 3 to 6 prioritized opportunities' },
+          { description: 'Scope, price range and estimated hours saved for each' },
           { description: '30-minute review call' },
         ],
         callToAction: { text: 'Book an AI Audit', href: 'https://cal.com/marcuslevine/ai-audit', target: '_blank' },
@@ -43,7 +70,7 @@ const metadata = {
         note: 'Month to month, cancel anytime',
         items: [
           { description: 'Two 45-minute build sessions a month' },
-          { description: 'Unlimited async support on WhatsApp' },
+          { description: 'Unlimited async support, with replies within one business day' },
           { description: 'Works down your audit’s Opportunity Map' },
           { description: 'Starts after your AI Audit' },
         ],
@@ -109,11 +136,28 @@ const metadata = {
 
   <FAQs
     title="Pricing questions"
+    schema
     items={[
-      { title: 'What does the guarantee cover?', description: 'If I do not identify at least 5 hours per week of potential time savings, you get a full refund of the audit fee. The guarantee covers the opportunities identified; actual savings depend on putting them in place. We assess it together at the review call, so attending is required to qualify.' },
-      { title: 'Can I book the Concierge without an audit?', description: 'No. The audit gives us the Opportunity Map the Concierge works from, so every engagement starts there.' },
-      { title: 'How is project work priced?', description: 'On the value it delivers rather than the hours it takes. After your audit, we estimate the yearly savings from a project and I quote a fixed fraction of that. Complete an AI Audit first so we can scope it with real numbers.' },
-      { title: 'Are there extra costs for tools?', description: 'Recommendations show estimated costs up front. Any software subscriptions are paid directly to the provider.' },
+      {
+        title: 'What does the guarantee cover?',
+        description:
+          'If I do not identify at least 5 hours per week of potential time savings, you get a full refund of the audit fee. The guarantee covers the opportunities identified; actual savings depend on putting them in place. We assess it together at the review call, so attending is required to qualify.',
+      },
+      {
+        title: 'Can I book the Concierge without an audit?',
+        description:
+          'No. The audit gives us the Opportunity Map the Concierge works from, so every engagement starts there.',
+      },
+      {
+        title: 'How is project work priced?',
+        description:
+          'On the value it delivers rather than the hours it takes. After your audit, we estimate the yearly savings from a project and I quote a fixed fraction of that. Complete an AI Audit first so we can scope it with real numbers.',
+      },
+      {
+        title: 'Are there extra costs for tools?',
+        description:
+          'Recommendations show estimated costs up front. Any software subscriptions are paid directly to the provider.',
+      },
     ]}
   />
 </Layout>

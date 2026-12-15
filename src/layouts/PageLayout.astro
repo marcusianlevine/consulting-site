@@ -25,9 +25,15 @@ const { metadata } = Astro.props;
     goes missing on that page.
   */
   }
+  <a
+    href="#main"
+    class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-black focus:shadow-lg"
+  >
+    Skip to content
+  </a>
   <slot name="announcement" />
   {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky showToggleTheme />}
-  <main class="flex-1">
+  <main id="main" class="flex-1">
     <slot />
   </main>
   {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}

@@ -149,7 +149,10 @@ export interface Testimonial {
   title?: string;
   testimonial?: string;
   name?: string;
+  /** Business profile, shown directly below the name. */
   job?: string;
+  /** Where the client is based, shown below the business profile. */
+  location?: string;
   image?: string | unknown;
   /** 1–5 stars. */
   rating?: number;

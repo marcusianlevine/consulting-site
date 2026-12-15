@@ -160,16 +160,18 @@ const persistKey = `header-${Array.from(
         <div class="items-center flex justify-between w-full lg:w-auto">
           <div class="flex">
             {showToggleTheme && <ToggleTheme iconClass="w-6 h-6 lg:w-5 lg:h-5 lg:inline-block" />}
-            {socialLinks.map(({ ariaLabel, href, icon }) => (
-              <a
-                class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
-                aria-label={ariaLabel}
-                href={href}
-                {...href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {}}
-              >
-                {icon && <Icon name={icon} class="w-5 h-5" />}
-              </a>
-            ))}
+            {
+              socialLinks.map(({ ariaLabel, href, icon }) => (
+                <a
+                  class="text-muted dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-200 dark:focus:ring-gray-700 rounded-lg text-sm p-2.5 inline-flex items-center"
+                  aria-label={ariaLabel}
+                  href={href}
+                  {...(href?.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                >
+                  {icon && <Icon name={icon} class="w-5 h-5" />}
+                </a>
+              ))
+            }
             {
               showRssFeed && (
                 <a
@@ -248,8 +250,14 @@ const persistKey = `header-${Array.from(
         lastChild?.classList.toggle('hidden');
       });
 
-      // Close the mobile menu when a nav link is clicked.
+      // Close the mobile menu when a nav link is clicked, or on Escape (returning focus to the toggle).
       nav?.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggle?.classList.contains('expanded')) {
+          closeMenu();
+          toggle.focus();
+        }
+      });
 
       // Desktop dropdowns open on hover/`:focus-within`. When a dropdown link is
       // clicked it keeps focus, and because the header uses `transition:persist`

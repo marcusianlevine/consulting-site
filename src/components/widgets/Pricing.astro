@@ -109,7 +109,9 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
                             (billing) => (
                               <div class:list={['aw-price', `aw-price-${billing}`]} data-billing={billing}>
                                 <div class="flex items-center justify-center text-center mb-1">
-                                  {isNumeric(isDual(price) ? price[billing] : price) && <span class="text-5xl">{currency}</span>}
+                                  {isNumeric(isDual(price) ? price[billing] : price) && (
+                                    <span class="text-5xl">{currency}</span>
+                                  )}
                                   <span class="text-6xl font-extrabold">{isDual(price) ? price[billing] : price}</span>
                                 </div>
                                 <span class="text-base leading-6 lowercase text-gray-600 dark:text-slate-400">
@@ -118,7 +120,7 @@ const periodFor = (period: Price['period'], billing: 'monthly' | 'yearly') =>
                               </div>
                             )
                           )}
-                          {note && <p class="mt-2 text-sm text-muted">{note}</p>}
+                          {note && <p class="mt-2 text-base font-medium text-gray-700 dark:text-slate-200">{note}</p>}
                         </div>
                         {items && (
                           <ul class="my-8 md:my-10 space-y-2 text-left">

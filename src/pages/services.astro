@@ -1,13 +1,13 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import HeroText from '~/components/widgets/HeroText.astro';
-import Features2 from '~/components/widgets/Features2.astro';
 import Content from '~/components/widgets/Content.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 
 const metadata = {
-  title: 'Services',
-  description: 'The AI Audit and the AI Concierge: a prioritized plan, then hands-on help to build it.',
+  title: 'AI Audit & AI Concierge for Small Business',
+  description:
+    'Services for small business owners: a one-time AI Audit that maps where AI can save you time, then optional hands-on help to build it.',
 };
 const BOOK = 'https://cal.com/marcuslevine/ai-audit';
 ---
@@ -25,16 +25,30 @@ const BOOK = 'https://cal.com/marcuslevine/ai-audit';
     tagline="Start here"
     title="AI Audit"
     items={[
-      { title: '60-minute one-on-one session', description: 'A recorded video call where I learn how your business really runs and quantify where the time goes.' },
-      { title: 'Opportunity Map', description: '3 to 6 prioritized opportunities: quick wins, bigger projects, fill-ins and parked ideas, each with scope, a price range and estimated hours saved per week.' },
+      {
+        title: '60-minute one-on-one session',
+        description:
+          'A recorded video call where I learn how your business really runs and quantify where the time goes.',
+      },
+      {
+        title: 'Opportunity Map',
+        description:
+          '3 to 6 prioritized opportunities: from quick wins to bigger projects, each with scope, a price range and estimated hours saved per week.',
+      },
       { title: '30-minute review call', description: 'We walk through the map together and decide what to do first.' },
-      { title: 'Five-hour guarantee', description: 'If I do not identify at least 5 hours per week of potential time savings, you get your money back. You keep the map.' },
+      {
+        title: 'Five-hour guarantee',
+        description:
+          'If I do not identify at least 5 hours per week of potential time savings, you get your money back. You keep the map.',
+      },
     ]}
   >
     <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">A clear plan, not a sales pitch</h3>
-      The audit is built around one question: where is your time going, and which of those hours can AI give back?
-      Recommendations are platform-agnostic and fit the tools you already have.
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        A clear plan, not a sales pitch
+      </h3>
+      The audit is built around one question: where is your time going, and which of those hours can AI give back? Recommendations
+      are platform-agnostic and fit the tools you already have.
     </Fragment>
   </Content>
 
@@ -43,15 +57,47 @@ const BOOK = 'https://cal.com/marcuslevine/ai-audit';
     tagline="After the audit"
     title="AI Concierge"
     items={[
-      { title: 'Two 45-minute build sessions a month', description: 'Screens shared, working down your Opportunity Map, highest payoff first.' },
-      { title: 'Unlimited async support', description: 'Questions answered between sessions over WhatsApp.' },
+      {
+        title: 'Two 45-minute build sessions a month',
+        description: 'Screens shared, working down your Opportunity Map, highest payoff first.',
+      },
+      {
+        title: 'Unlimited async support',
+        description: 'Questions answered between sessions over WhatsApp, with a reply within one business day.',
+      },
       { title: 'Month to month', description: 'No contract. Cancel anytime.' },
     ]}
   >
     <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Get it built, not just researched</h3>
-      For owner-operators and small teams who know roughly what they want to automate and want it done. If your list is
-      short and you are comfortable building it yourself, the audit alone is probably enough.
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">
+        Get it built, not just researched
+      </h3>
+      For owner-operators and small teams who know roughly what they want to automate and want it done. If your list is short
+      and you are comfortable building it yourself, the audit alone is probably enough.
+    </Fragment>
+  </Content>
+
+  <Content
+    id="projects"
+    isReversed
+    tagline="For bigger wins"
+    title="Project Work"
+    items={[
+      {
+        title: 'Chosen from your Opportunity Map',
+        description: 'We pick the opportunities worth building, based on the hours each would save.',
+      },
+      {
+        title: 'Fixed price, agreed upfront',
+        description: 'Priced on the value it delivers to you, not the hours it takes me.',
+      },
+      { title: 'Scoped after an AI Audit', description: 'The audit gives us the real numbers to scope the work.' },
+    ]}
+  >
+    <Fragment slot="content">
+      <h3 class="text-2xl font-bold tracking-tight dark:text-white sm:text-3xl mb-2">Hand off the bigger builds</h3>
+      Some opportunities are too large for a few build sessions. I can take them on as projects, with a price agreed before
+      any work starts. <a class="underline text-primary" href="/pricing/#value-pricing">See how projects are priced</a>.
     </Fragment>
   </Content>
 

@@ -150,3 +150,19 @@
   color: var(--shiki-dark) !important;
   background-color: var(--shiki-dark-bg) !important;
 }
+
+/* Accessibility: always show a visible keyboard focus ring. */
+:focus-visible {
+  outline: 2px solid var(--aw-color-primary);
+  outline-offset: 2px;
+}
+.dark :focus-visible {
+  outline-color: #93c5fd;
+}
+
+/* Dark mode: the brand blue is only 3.8:1 on the dark background, so text that
+   uses it switches to a lighter blue (backgrounds keep the brand blue). */
+.dark .text-primary,
+.dark #header nav .aw-link-active {
+  color: #7db2ff;
+}
